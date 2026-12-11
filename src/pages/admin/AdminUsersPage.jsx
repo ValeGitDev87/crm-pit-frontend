@@ -9,6 +9,7 @@ import { PageHeader } from '../../components/common/PageHeader'
 import { ErrorState } from '../../components/feedback/ErrorState'
 import { LoadingState } from '../../components/feedback/LoadingState'
 import { formatDateTime } from '../../utils/formatters'
+import { PasswordInput } from '../../components/common/PasswordInput'
 
 const EMPTY_FORM = { name: '', email: '', role: 'operator', active: true, password: '', password_confirmation: '' }
 
@@ -79,8 +80,8 @@ function UserDialog({ user, open, onClose, onSaved }) {
           <label><span>Email</span><input name="email" type="email" value={values.email} onChange={change} required />{errors.email && <small className="field-error">{errors.email[0]}</small>}</label>
           <label><span>Ruolo</span><select name="role" value={values.role} onChange={change}><option value="operator">Operator</option><option value="admin">Admin</option></select>{errors.role && <small className="field-error">{errors.role[0]}</small>}</label>
           <label className="checkbox-field"><input name="active" type="checkbox" checked={values.active} onChange={change} /><span>Account attivo</span></label>
-          <label><span>{user ? 'Nuova password (opzionale)' : 'Password'}</span><input name="password" type="password" value={values.password} onChange={change} required={!user} autoComplete="new-password" />{errors.password && <small className="field-error">{errors.password[0]}</small>}</label>
-          <label><span>Conferma password</span><input name="password_confirmation" type="password" value={values.password_confirmation} onChange={change} required={!user || Boolean(values.password)} autoComplete="new-password" /></label>
+          <label><span>{user ? 'Nuova password (opzionale)' : 'Password'}</span><PasswordInput name="password" value={values.password} onChange={change} required={!user} autoComplete="new-password" />{errors.password && <small className="field-error">{errors.password[0]}</small>}</label>
+          <label><span>Conferma password</span><PasswordInput name="password_confirmation" value={values.password_confirmation} onChange={change} required={!user || Boolean(values.password)} autoComplete="new-password" /></label>
         </div>
         <div className="modal-actions"><Button type="button" variant="secondary" onClick={onClose} disabled={saving}>Annulla</Button><Button type="submit" disabled={saving}>{saving ? 'Salvataggio…' : 'Salva utente'}</Button></div>
       </form>

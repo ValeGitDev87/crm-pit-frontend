@@ -208,6 +208,23 @@ describe('autenticazione applicazione', () => {
     expect(await screen.findByRole('heading', { name: 'Ciao, Anna Bianchi' })).toBeInTheDocument()
   })
 
+  it('mostra e nasconde la password del login con il pulsante occhio', async () => {
+    currentUserRequest.mockRejectedValue(new ApiError('Non autenticato', { status: 401 }))
+    const user = userEvent.setup()
+
+    renderApp('/login')
+    const password = await screen.findByLabelText('Password')
+    await user.type(password, 'segreta!')
+    expect(password).toHaveAttribute('type', 'password')
+
+    await user.click(screen.getByRole('button', { name: 'Mostra password' }))
+    expect(password).toHaveAttribute('type', 'text')
+    expect(password).toHaveValue('segreta!')
+
+    await user.click(screen.getByRole('button', { name: 'Nascondi password' }))
+    expect(password).toHaveAttribute('type', 'password')
+  })
+
   it('mostra vicino al campo gli errori di validazione del login', async () => {
     currentUserRequest.mockRejectedValue(new ApiError('Non autenticato', { status: 401 }))
     loginRequest.mockRejectedValue(new ApiError('The given data was invalid.', {

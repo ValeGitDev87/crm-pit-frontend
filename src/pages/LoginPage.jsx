@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { ApiError } from '../api/client'
 import { useAuth } from '../hooks/useAuth'
+import { PasswordInput } from '../components/common/PasswordInput'
 
 const INITIAL_VALUES = { email: '', password: '' }
 
@@ -98,11 +99,10 @@ export function LoginPage() {
 
           <div className="field">
             <label htmlFor="password">Password</label>
-            <input
+            <PasswordInput
               id="password"
               autoComplete="current-password"
               name="password"
-              type="password"
               value={values.password}
               onChange={handleChange}
               aria-invalid={Boolean(fieldErrors.password)}
